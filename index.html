@@ -16,7 +16,7 @@
    LAYOUT laptop: name left, monogram right, then featured project, 2-column card grid, lists; phone: one column */
 :root{color-scheme:dark;--bg:#0d0d0d;--card:#171717;--line:#2a2a2a;--ink:#f5f5f5;--soft:#a3a3a3;--acc:#ff8a5c;--sys:#7cc4ff}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
@@ -40,11 +40,6 @@ section.blk{padding:44px 0;border-bottom:1px solid var(--line)}
 .feat p{color:var(--soft);margin:10px 0 0}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;margin-top:18px}
 .btn:hover,.btn:focus-visible{background:var(--acc);outline:none}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:8px}
-.btn.ghost:hover,.btn.ghost:focus-visible{border-color:var(--ink);background:transparent}
-.shot{margin:16px 0 0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff}
-.shot img{display:block;width:100%;height:auto}
-.repo{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font-weight:600;color:var(--sys)}
 .flow{display:grid;gap:10px}
 .flow .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .node{border:1.5px solid var(--sys);color:var(--sys);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600}
@@ -79,38 +74,6 @@ section.blk{padding:44px 0;border-bottom:1px solid var(--line)}
 .write b{display:block;font-weight:600}
 footer{padding:40px 0 56px;color:var(--soft);font-size:15px}
 footer .c{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:10px;color:var(--ink)}
-.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.nav .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;padding:12px 0}
-.nav b{font-family:Outfit,sans-serif;font-size:18px}
-.nav ul{display:flex;flex-wrap:wrap;gap:0 18px;list-style:none;margin:0;padding:0}
-.nav a{text-decoration:none;color:var(--soft);font-weight:500;font-size:15px;padding:10px 0;display:inline-block}
-.nav a:hover,.nav a:focus-visible{color:var(--ink);outline:none}
-.open{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;background:#11241a;border:1px solid #1f4d33;border-radius:999px;padding:6px 14px}
-.open i{width:8px;height:8px;border-radius:50%;background:#4ade80;flex:none}
-.about{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 40px;align-items:start}
-.about p{margin:0 0 14px;font-size:17px;color:#d4d4d4}
-.about p.lead{font-family:Outfit,sans-serif;font-size:clamp(22px,2.6vw,26px);color:var(--ink);line-height:1.25}
-.qf{list-style:none;margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 18px}
-.qf li{display:grid;gap:2px;padding:12px 0;border-top:1px solid var(--line)}
-.qf li:first-child{border-top:0}
-.qf span{font-size:13px;color:var(--soft)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.stat b{display:block;font-family:Outfit,sans-serif;font-size:clamp(26px,3vw,34px);color:var(--acc);line-height:1.1}
-.stat span{font-size:14px;color:var(--soft)}
-.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;border-top:3px solid var(--sys)}
-.step b{display:block;font-family:Outfit,sans-serif;font-size:17px;margin-bottom:6px}
-.step span{font-size:13px;color:var(--soft);line-height:1.45;display:block}
-@media(max-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
-.skillgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.skillgrid>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-.skillgrid h3{font-size:17px;margin-bottom:12px}
-.chip{white-space:nowrap}
-@media(max-width:860px){.skillgrid{grid-template-columns:minmax(0,1fr)}}
-.sub-h{font-size:20px;margin:32px 0 14px}
 /* case pages */
 .casepage{display:none;padding:28px 0 56px}
 .casepage:target{display:block}
@@ -158,63 +121,35 @@ body:has(.casepage:target) .home{display:none}
 </head>
 <body>
 <div class="wrap">
-  <nav class="nav" aria-label="Main"><div class="in"><b>Kishore Thummisetty</b><ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+  <div class="top"><a href="#">Kishore Thummisetty</a></div>
 
   <main class="home">
     <header class="id">
       <div>
         <h1>Kishore Thummisetty</h1>
         <p class="head">AI/ML Product Owner | B2B | Enterprise AI, Automation &amp; System Design</p>
-        <div class="open"><i></i>Open to Product Management, AI Product Ownership and Senior Business Analysis roles</div>
         <div class="links">
           <a class="lnk" href="resume.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>Resume</a>
-          <a class="lnk" href="https://www.linkedin.com/in/kishore-kumar-43a0413b9"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.5v11H4zM5.7 3.5a2 2 0 110 4 2 2 0 010-4zM10 9h3.3v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.3 4.3 5.4V20h-3.5v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z"/></svg>LinkedIn</a>
+          <a class="lnk" href="https://www.linkedin.com/in/kishore-t-productowner"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.5v11H4zM5.7 3.5a2 2 0 110 4 2 2 0 010-4zM10 9h3.3v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.3 4.3 5.4V20h-3.5v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z"/></svg>LinkedIn</a>
+          <a class="lnk" href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Projects</a>
           <a class="lnk" href="#contact">Contact</a>
         </div>
       </div>
       <div class="mono" aria-hidden="true">KT</div>
     </header>
 
-    <section class="blk" id="about">
-      <div class="label"><h2>About me</h2></div>
-      <div class="about">
+    <section class="blk">
+      <div class="label"><h2>Featured project</h2></div>
+      <div class="feat">
         <div>
-          <p class="lead">I turn complex business processes into products people actually use.</p>
-          <p>Over 11+ years, I've grown from business analysis into end-to-end product ownership, working with global teams to replace manual enterprise workflows with digital, automated and AI-powered solutions. Along the way I've cut manual effort by up to 40% and shipped platforms that opened new revenue channels for the business.</p>
-          <p>I'm curious about how things work, and how data and AI can make them work better. I bring structure to ambiguous problems: I start with discovery and a clear hypothesis, test it with prototypes, and measure the outcome.</p>
-          <p>I'm open to roles in Product Management, AI Product Ownership and Lead/Senior Business Analysis, globally or in Hyderabad, where I can build AI-driven products that solve real business problems.</p>
+          <h3>AI Customer Complaint Triage</h3>
+          <p>An n8n workflow where Google Gemini reads each complaint and returns a summary, category, priority and reason as JSON. Every complaint is logged and sent to support in seconds, with no manual work.</p>
+          <a class="btn" href="#case-triage">Read case study</a>
         </div>
-        <ul class="qf">
-          <li><span>Experience</span>11+ years in B2B IT</li>
-          <li><span>Current role</span>Product Owner, Virtusa Consulting</li>
-          <li><span>Focus</span>Enterprise AI, automation and system design</li>
-          <li><span>Education</span>PGDM, Business &amp; AI (Scalar), in progress</li>
-          <li><span>Location</span>Hyderabad, India · open to global roles</li>
-        </ul>
-      </div>
-      <div class="stats">
-        <div class="stat"><b>40%</b><span>less manual effort</span></div>
-        <div class="stat"><b>30%</b><span>faster processing</span></div>
-        <div class="stat"><b>95%</b><span>releases on time</span></div>
-        <div class="stat"><b>40+</b><span>automation opportunities found</span></div>
-      </div>
-    </section>
-
-    <section class="blk" id="skills">
-      <div class="label"><h2>Skills</h2></div>
-      <div class="skillgrid">
-        <div><h3>Product</h3><div class="chips"><span class="chip">AI PRDs</span><span class="chip">Hypothesis-driven discovery</span><span class="chip">Brainstorming</span><span class="chip">Requirement gathering</span><span class="chip">User stories</span><span class="chip">ROI cases</span><span class="chip">Roadmaps</span></div></div>
-        <div><h3>AI &amp; automation</h3><div class="chips"><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">Prompt design</span><span class="chip">Structured AI outputs</span><span class="chip">Human-in-the-loop design</span><span class="chip">n8n</span><span class="chip">RPA (UiPath)</span></div></div>
-        <div><h3>Platforms &amp; delivery</h3><div class="chips"><span class="chip">System design</span><span class="chip">API &amp; ERP integration</span><span class="chip">Power Apps</span><span class="chip">IBM BPM</span><span class="chip">ServiceNow</span><span class="chip">Scrum</span><span class="chip">Jira</span><span class="chip">SQL</span></div></div>
-      </div>
-      <h3 class="sub-h">How I work</h3>
-      <div class="steps">
-        <div class="step"><b>Discover</b><span>Map the process and talk to users to find the real problem.</span></div>
-        <div class="step"><b>Hypothesise</b><span>Frame what should change and how we'll measure it.</span></div>
-        <div class="step"><b>Define</b><span>Write the PRD, user stories, ROI case and success metrics.</span></div>
-        <div class="step"><b>Prototype</b><span>Test early with users and developers before the full build.</span></div>
-        <div class="step"><b>Deliver</b><span>Run agile sprints, UAT and demos through to go-live.</span></div>
-        <div class="step"><b>Measure</b><span>Track adoption and outcomes, then refine.</span></div>
+        <div class="flow" aria-label="Workflow">
+          <div class="row"><span class="node">Complaint form</span><span class="arr">→</span><span class="node core">Gemini extractor</span><span class="arr">→</span><span class="node">Sheets log</span><span class="arr">→</span><span class="node">Gmail alert</span></div>
+          <div class="subs"><span class="node">summary</span><span class="node">category</span><span class="node">priority</span><span class="node">reason</span></div>
+        </div>
       </div>
     </section>
 
@@ -223,50 +158,52 @@ body:has(.casepage:target) .home{display:none}
       <div class="grid" id="cards"></div>
     </section>
 
-    <section class="blk" id="experience">
+    <section class="blk">
+      <div class="label"><h2>Writing &amp; links</h2></div>
+      <a class="write" href="https://www.linkedin.com/in/kishore-t-productowner/recent-activity/all/">
+        <span class="k">LinkedIn post</span>
+        <span><b>I built an AI-powered Customer Complaint Workflow in n8n</b><span class="k">Form trigger, Gemini information extractor, prompt rules, Sheets and Gmail</span></span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <section class="blk">
       <div class="label"><h2>Work experience</h2></div>
       <ul class="list">
         <li>
           <div><h3>Associate Engineering Manager (Product Owner)</h3><div class="r">Virtusa Consulting</div></div>
           <div class="d">Sep 2022 – Present</div>
           <ul>
-            <li>Delivered automation products that cut manual effort 40% and processing time 30%.</li>
+            <li>Delivered 20+ automation products, cutting manual effort 40% and processing time 30%.</li>
             <li>Discovered 40+ automation opportunities via hypothesis-led brainstorming; wrote PRDs and ROI cases for the roadmap.</li>
             <li>Launched AI/ML solutions, including predictive analytics for process optimisation and intelligent customer-support bots.</li>
             <li>Delivered 95% of releases on time and cut delivery cycles 20% by leading UX, architects, developers and QA in agile teams.</li>
           </ul>
         </li>
         <li>
-          <div><h3>Assistant Manager – Senior Business Analyst</h3><div class="r">Tata Communications, Pune</div></div>
-          <div class="d">Aug 2019 – Sep 2022</div>
-        </li>
-        <li>
-          <div><h3>Assistant Manager</h3><div class="r">Tata Teleservices, Hyderabad</div></div>
-          <div class="d">Aug 2017 – Aug 2019</div>
-        </li>
-        <li>
-          <div><h3>Associate</h3><div class="r">Tata Communications Transformation Services</div></div>
-          <div class="d">Dec 2013 – Jul 2017</div>
+          <div><h3>Tata Group</h3><div class="r">Business analysis and operations</div></div>
+          <div class="d">Dec 2013 – Sep 2022</div>
+          <div class="sub">
+            <div><span>Assistant Manager – Senior Business Analyst, Tata Communications, Pune</span><span>Aug 2019 – Sep 2022</span></div>
+            <div><span>Assistant Manager, Tata Teleservices, Hyderabad</span><span>Aug 2017 – Aug 2019</span></div>
+            <div><span>Network Engineer, Tata Communications Transformation Services</span><span>Dec 2013 – Jun 2017</span></div>
+          </div>
         </li>
       </ul>
     </section>
 
-    <section class="blk" id="education">
+    <section class="blk">
+      <div class="label"><h2>Skills</h2></div>
+      <div class="chips" id="skills"></div>
+    </section>
+
+    <section class="blk">
       <div class="label"><h2>Education &amp; awards</h2></div>
       <ul class="list">
         <li><div><h3>PGDM, Business &amp; AI</h3><div class="r">Scalar</div></div><div class="d">In progress</div></li>
         <li><div><h3>B.Tech, Electronics &amp; Communication Engineering</h3></div><div class="d">2013</div></li>
         <li><div><h3>Awards</h3><div class="r">Star Performer (FY24, FY25) · Middle East Dream Team (FY23) · Tata Communications GEM &amp; Innovation awards</div></div></li>
       </ul>
-    </section>
-
-    <section class="blk">
-      <div class="label"><h2>Writing &amp; links</h2></div>
-      <a class="write" href="https://www.linkedin.com/in/kishore-kumar-43a0413b9/recent-activity/all/">
-        <span class="k">LinkedIn post</span>
-        <span><b>I built an AI-powered Customer Complaint Workflow in n8n</b><span class="k">Form trigger, Gemini information extractor, prompt rules, Sheets and Gmail</span></span>
-        <span aria-hidden="true">↗</span>
-      </a>
     </section>
   </main>
 
@@ -276,7 +213,7 @@ body:has(.casepage:target) .home{display:none}
     <h2>Get in touch</h2>
     <div class="c">
       <a href="mailto:Kishorekrish9913@gmail.com">Kishorekrish9913@gmail.com</a>
-      <a href="https://www.linkedin.com/in/kishore-kumar-43a0413b9">linkedin.com/in/kishore-kumar-43a0413b9</a>
+      <a href="https://www.linkedin.com/in/kishore-t-productowner">linkedin.com/in/kishore-t-productowner</a>
       <span>Hyderabad, India</span>
     </div>
   </footer>
@@ -285,21 +222,56 @@ body:has(.casepage:target) .home{display:none}
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ROUTE=`<div class="visual"><p class="cap"><b>How an order travels through the E-Shop.</b> Power Apps front end, middleware and ERP, connected by REST APIs.</p>
-<div class="track"><div class="token" aria-hidden="true"></div>
-<div class="stop"><div class="dot">App</div><div><h4>Power Apps</h4><span>Employee checks eligibility and orders</span></div></div>
-<div class="stop"><div class="dot">DG</div><div><h4>Data Gateway</h4><span>Secure link to on-premises data</span></div></div>
-<div class="stop"><div class="dot">API</div><div><h4>API Gateway</h4><span>Authenticates and governs calls</span></div></div>
-<div class="stop"><div class="dot">ESB</div><div><h4>ESB</h4><span>Routes and transforms messages</span></div></div>
-<div class="stop"><div class="dot">ERP</div><div><h4>ERP</h4><span>Order, stock and billing recorded</span></div></div>
-</div></div>`;
+const N=(x,y,w,t,s,nw)=>`<g><rect x="${x}" y="${y}" width="${w}" height="52" rx="9" style="fill:${nw?'#2a1a14':'var(--card)'};stroke:${nw?'var(--acc)':'var(--sys)'};stroke-width:1.5${nw?';stroke-dasharray:6 4':''}"/><text x="${x+w/2}" y="${y+22}" text-anchor="middle" style="fill:var(--ink);font:600 14px Inter,sans-serif">${t}</text><text x="${x+w/2}" y="${y+40}" text-anchor="middle" style="fill:${nw?'var(--acc)':'var(--soft)'};font:500 11px Inter,sans-serif">${s}</text></g>`;
+const A=(d)=>`<path d="${d}" style="fill:none;stroke:var(--sys);stroke-width:1.5" marker-end="url(#ah)"/>`;
+const ROUTE=`<div class="visual"><p class="cap"><b>E-Shop architecture.</b> About 2,500 employees sign in with Microsoft, shop in Power Apps, and every product, profile and order call reaches the on-premises ERP through the data gateway, API gateway and ESB. Card payments go to an external payment gateway; salary deductions go through ERP payroll.</p>
+<div style="overflow-x:auto"><svg viewBox="0 0 910 430" role="img" aria-label="E-Shop architecture: employees sign in with Entra ID, use Power Apps backed by Dataverse, which calls REST APIs through the data gateway, API gateway and ESB to the ERP, with card payments sent to a payment gateway" style="display:block;width:100%;min-width:680px;height:auto">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--sys)"/></marker></defs>
+<rect x="8" y="26" width="744" height="174" rx="12" style="fill:none;stroke:var(--line);stroke-dasharray:4 4"/><text x="20" y="46" style="fill:var(--soft);font:600 12px Inter,sans-serif">Microsoft cloud</text>
+<rect x="8" y="230" width="744" height="192" rx="12" style="fill:none;stroke:var(--line);stroke-dasharray:4 4"/><text x="20" y="250" style="fill:var(--soft);font:600 12px Inter,sans-serif">Company network (on-premises)</text>
+${A('M160 85 L193 85')}${A('M365 85 L398 85')}${A('M540 85 L573 85')}${A('M735 85 L768 85')}${A('M470 111 L470 134')}${A('M655 112 L655 253')}${A('M735 100 L758 100 L758 364 L737 364')}${A('M575 281 L542 308')}${A('M575 364 L542 332')}${A('M390 320 L357 320')}${A('M205 320 L172 320')}
+${N(20,59,140,'Employees','About 2,500 users')}${N(195,59,170,'Microsoft sign-in','Entra ID work account')}${N(400,59,140,'Power Apps','Store screens')}${N(575,59,160,'REST API connectors','Products, profiles, orders')}${N(770,59,130,'Payment gateway','Card payments')}
+${N(400,136,140,'Dataverse','App data store')}${N(575,255,160,'Data gateway 1','Secure tunnel')}${N(575,338,160,'Data gateway 2','Next improvement',1)}${N(390,294,150,'API Gateway','Auth and governance')}${N(205,294,150,'ESB','Routes and transforms')}${N(20,294,150,'ERP','Orders, stock, payroll')}
+</svg></div>
+<p class="cap" style="margin:14px 0 0"><b style="color:var(--acc)">Dashed coral box: next improvement, not yet built.</b> A second data gateway server in the same cluster removes the single point of failure: if one server goes down, calls go through the other.</p>
+<h3 style="margin:26px 0 4px">How the architecture works</h3>
+<table class="rules">
+<tr><th style="color:var(--sys)">Microsoft sign-in</th><td>Employees already belong to the company's Microsoft tenant, so they sign in with the same work account they use for Outlook (Entra ID). No new passwords, and access ends automatically when someone leaves.</td></tr>
+<tr><th style="color:var(--sys)">Power Apps</th><td>A low-code front end, so the store could be built and changed quickly. It holds the screens: catalogue, eligibility checks, cart and checkout.</td></tr>
+<tr><th style="color:var(--sys)">Dataverse</th><td>The Power Platform's own database, storing the app's data inside Microsoft's cloud alongside Power Apps.</td></tr>
+<tr><th style="color:var(--sys)">REST APIs</th><td>Every action is an API call: fetch products, fetch customer and employee profiles, create customers and create orders. The app stays thin and the business rules stay in the back end.</td></tr>
+<tr><th style="color:var(--sys)">Data gateway</th><td>The ERP lives inside the company network and is never exposed to the internet. I configured the on-premises data gateway on a company server; it opens a secure tunnel so the cloud app can reach on-premises systems.</td></tr>
+<tr><th style="color:var(--sys)">API Gateway</th><td>Authenticates and governs every call before it reaches internal systems.</td></tr>
+<tr><th style="color:var(--sys)">ESB</th><td>The middleware that routes each request and translates it into the format the ERP expects. If the ERP changes, only the ESB mapping changes, not the app.</td></tr>
+<tr><th style="color:var(--sys)">ERP</th><td>The system of record for products, stock, customers, orders and payroll, so every transaction is recorded digitally in one place.</td></tr>
+<tr><th style="color:var(--sys)">Payments</th><td>Card payments go to an external payment gateway, so card data never touches company systems. Salary deductions are recorded in the ERP and processed through payroll.</td></tr>
+</table>
+<h3 style="margin:26px 0 4px">How an order flows</h3>
+<p class="cap" style="margin:0;color:var(--ink)">1. The employee signs in with Microsoft and opens the store. 2. Power Apps loads products and the employee's profile through the REST APIs, which travel through the data gateway, API gateway and ESB to the ERP. 3. At checkout the employee picks salary deduction or card; card payments are confirmed by the payment gateway. 4. The order is created in the ERP, where stock, billing and payroll are updated.</p></div>`;
 const TRIAGE=`<div class="visual"><p class="cap"><b>The workflow in n8n.</b> Gemini returns the same four JSON fields for every complaint.</p>
 <div class="flow"><div class="row"><span class="node">Complaint form</span><span class="arr">→</span><span class="node core">Gemini extractor</span><span class="arr">→</span><span class="node">Sheets log</span><span class="arr">→</span><span class="node">Gmail alert</span></div>
 <div class="subs"><span class="node">summary</span><span class="node">category</span><span class="node">priority</span><span class="node">reason</span></div></div>
-<figure class="shot"><img loading="lazy" src="https://raw.githubusercontent.com/kishorekrish9913-ctrl/n8n-workflows/main/Ai%20Customer%20Complant%20Automation.png" alt="The complaint triage workflow in the n8n editor" onerror="this.closest('figure').remove()"></figure>
-<a class="repo" href="https://github.com/kishorekrish9913-ctrl/n8n-workflows">See the workflow files on GitHub ↗</a>
 <table class="rules"><tr><th class="p-high">High</th><td>Safety or contamination, major damage, wrong payment, several items affected</td></tr><tr><th class="p-medium">Medium</th><td>One significant service failure</td></tr><tr><th class="p-low">Low</th><td>Minor inconvenience, taste preference, general feedback</td></tr></table></div>`;
 
+const A2=(d)=>`<path d="${d}" style="fill:none;stroke:var(--sys);stroke-width:1.5" marker-end="url(#ah2)"/>`;
+const COEV=`<div class="visual"><p class="cap"><b>COE demand workflow.</b> A standalone Power Apps platform with no external API integrations, storing every request and its stage in SharePoint lists. Every automation request moves through human review and three approval gates before delivery starts.</p>
+<div style="overflow-x:auto"><svg viewBox="0 0 910 320" role="img" aria-label="COE demand workflow: requester signs in and submits a form, the COE team reviews and accepts or rejects, a business analyst adds ROI details, the COE senior manager and business VP approve, then project delivery starts" style="display:block;width:100%;min-width:680px;height:auto">
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--sys)"/></marker></defs>
+${A2('M170 86 L198 86')}${A2('M350 86 L378 86')}${A2('M530 86 L558 86')}${A2('M720 86 L748 86')}${A2('M455 112 L455 146')}${A2('M275 112 L275 228')}${A2('M825 112 L825 228')}${A2('M750 256 L712 256')}
+${N(20,60,150,'Requester','Signs in with Microsoft')}${N(200,60,150,'Request form','Power Apps')}${N(380,60,150,'COE review','SMEs validate')}${N(560,60,160,'ROI analysis','Analyst + auto ROI')}${N(750,60,150,'COE senior manager','Approval 1')}
+${N(380,148,150,'Rejected','Duplicate or not viable')}${N(200,230,150,'SharePoint lists','Request records')}${N(750,230,150,'Business VP','Final go-ahead')}${N(410,230,300,'Project delivery (SDLC)','Requirements · Design · Build · Test · Deliver')}
+</svg></div>
+<h3 style="margin:26px 0 4px">How the platform works</h3>
+<table class="rules">
+<tr><th style="color:var(--sys)">1. Submit</th><td>Anyone in the organisation opens the form. Because they are signed in with their Microsoft work account, the app fills in their name, email and department automatically. They add the problem statement, whether they need re-engineering or automation, a short project description, transaction volumes, the benefits they expect, and their manager, then submit.</td></tr>
+<tr><th style="color:var(--sys)">2. COE review</th><td>The Center of Excellence team contacts the requester and validates every field, correcting details where needed. As subject-matter experts they check whether the process is already automated or served by an existing tool, then accept or reject the request.</td></tr>
+<tr><th style="color:var(--sys)">3. ROI analysis</th><td>For accepted requests, the business analyst captures the ROI details and the system calculates the return automatically from the data entered.</td></tr>
+<tr><th style="color:var(--sys)">4. Senior manager</th><td>The COE senior manager validates the case and gives the first approval.</td></tr>
+<tr><th style="color:var(--sys)">5. Business VP</th><td>The requester's business VP verifies the case and gives the final go-ahead.</td></tr>
+<tr><th style="color:var(--sys)">6. Delivery</th><td>The project enters the delivery lifecycle: requirement gathering, design, development, testing and delivery.</td></tr>
+</table>
+<h3 style="margin:26px 0 4px">Why it's designed this way</h3>
+<p class="cap" style="margin:0;color:var(--ink)">Prefilling details from the Microsoft account removes typing errors and identifies every requester. Human review at each gate keeps duplicate or low-value ideas out, and the automatic ROI calculation gives every approver the same objective number to decide on. Keeping it a standalone app with no external integrations made it quick to build and simple to run.</p></div>`;
 const cases=[
  {id:"triage",tag:"AI workflow · Customer support",name:"AI Customer Complaint Triage",teaser:"Gemini classifies, prioritises and routes every complaint as structured JSON.",stack:["n8n","Google Gemini","Information Extractor","JSON schema","Google Sheets","Gmail"],big:"0",note:"manual steps from complaint to support inbox",visual:TRIAGE,
   rows:[["Problem","Reading and sorting customer complaints by hand is slow, and urgent issues can get missed."],
@@ -307,20 +279,21 @@ const cases=[
    ["How I designed it","Wrote the system prompt with 7 fixed categories and explicit priority rules, gave the model a JSON example so output is always structured, and told it to use only the submitted complaint so it never invents details."],
    ["Impact","Every complaint is classified, logged and emailed in seconds with no manual work, building a searchable complaint log."],
    ["Business value","Safety and payment issues reach the support team first, so the most damaging complaints get fixed fastest."]]},
- {id:"eshop",tag:"E-commerce · Employee self-service",name:"Employee Device E-Shop",teaser:"Replaced legacy ERP forms and manual signatures with a self-service store.",stack:["Microsoft Power Apps","Data Gateway","API Gateway","ESB","ERP","REST APIs"],big:"30%",note:"less manual effort, every transaction recorded digitally",visual:ROUTE,
+ {id:"eshop",tag:"E-commerce · Employee self-service",name:"Employee Device E-Shop",teaser:"Replaced legacy ERP forms and manual signatures with a self-service store.",stack:["Microsoft Power Apps","Dataverse","Microsoft Entra ID","Data Gateway","API Gateway","ESB","ERP","REST APIs","Payment gateway"],big:"30%",note:"less manual effort, every transaction recorded digitally",visual:ROUTE,
   rows:[["Problem","Employees bought devices through legacy ERP forms. Logistics had no workflow in ERP and delivered devices against manual signatures."],
-   ["Solution","Engineered a SaaS platform on Microsoft Power Apps, integrated with ERP through middleware and REST APIs, with automated eligibility, approvals, OTP verification and delivery tracking."],
+   ["Solution","Engineered a SaaS platform on Microsoft Power Apps, integrated with ERP through middleware and REST APIs, with automated eligibility, approvals, OTP verification and delivery tracking. About 2,500 employees sign in with their Microsoft work accounts, and REST APIs fetch products, customer and employee profiles and create customers and orders in the ERP. Checkout offers salary deduction through ERP payroll or card payment through a payment gateway."],
    ["How I delivered","Ran process discovery and problem identification, framed hypotheses, recommended a cost-effective, value-based solution and wrote the PRD. Worked with developers through prototypes, answered queries, cleared impediments, ran demos and took it live."],
    ["Impact","Saved 30% of manual effort, increased device sales and revenue, and recorded every transaction digitally."],
-   ["Business value","Created a new revenue channel by selling old and new devices in bulk to employees at discounted prices."]]},
+   ["Business value","Created a new revenue channel by selling old and new devices in bulk to employees at discounted prices."],
+   ["What I'd improve next","Add a second on-premises data gateway server in a gateway cluster, so the store keeps running if one server fails or is being patched."]]},
  {id:"sales",tag:"B2B sales · Workflow",name:"Enterprise Sales Lifecycle Workflow",teaser:"One workflow from proposal to contract to activation.",stack:["IBM BPM","CRM","CMS","AI services"],big:"20%",note:"faster enterprise customer onboarding",
   rows:[["Problem","Enterprise deals moved through manual handoffs between proposal, contract and activation."],
    ["Solution","Built an end-to-end workflow integrated with CRM, CMS and AI, supporting standard and customised plans."],
    ["Impact","Accelerated enterprise customer onboarding 20% and sped up proposal and contract movement."],
    ["Business value","Faster activation brought enterprise revenue in sooner and gave sales a clear view of every deal stage."]]},
- {id:"coe",tag:"Internal platform · Prioritisation",name:"COE Demand Management Platform",teaser:"Turned unstructured automation requests into one scored, prioritised pipeline.",stack:["Power Apps","Human-in-the-loop"],big:"25%",note:"faster request handling",
+ {id:"coe",tag:"Internal platform · Prioritisation",name:"COE Demand Management Platform",teaser:"Turned unstructured automation requests into one scored, prioritised pipeline.",stack:["Power Apps","SharePoint lists","Microsoft sign-in (Entra ID)","Human-in-the-loop","ROI calculation","Multi-level approvals"],big:"25%",note:"faster request handling",visual:COEV,
   rows:[["Problem","Automation requests arrived unstructured, making them hard to assess, compare and prioritise."],
-   ["Solution","Defined and built an intake platform with opportunity assessment, complexity scoring and human approval."],
+   ["Solution","Defined and built a standalone Power Apps intake platform with a smart request form, COE review, automatic ROI calculation and approvals from the COE senior manager and the business VP before delivery starts."],
    ["Impact","Cut request handling time 25% and created one pipeline for all automation demand."],
    ["Business value","Directed automation investment to the highest-ROI opportunities, with full visibility for leadership."]]}
 ];
@@ -347,6 +320,8 @@ document.getElementById('pages').innerHTML=cases.map(c=>`
   ${c.rows.map(([k,v])=>`<div class="sec"><h3${k==='Business value'?' class="val"':''}>${esc(k)}</h3><p>${esc(v)}</p></div>`).join('')}
  </article>`).join('');
 
+const skills=["AI PRDs","Hypothesis-driven discovery","Brainstorming","Requirement gathering","User stories","ROI cases","Roadmaps","LLMs","RAG","Prompt design","Structured AI outputs","Human-in-the-loop design","n8n","RPA (UiPath)","System design","API & ERP integration","Power Apps","IBM BPM","ServiceNow","Scrum","Jira","SQL"];
+document.getElementById('skills').innerHTML=skills.map(s=>`<span class="chip">${esc(s)}</span>`).join('');
 
 const onHash=()=>{if(location.hash.startsWith('#case-'))window.scrollTo(0,0)};
 window.addEventListener('hashchange',onHash);
